@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Fraud Detection System - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+    <div class="login-card">
+        <div class="brand-badge">SHIELD AI</div>
+        <h2>Fraud Detection Portal</h2>
+        <p class="subtitle">Real-Time Transaction Risk & Anomaly Engine</p>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Admin Username</label>
+                <input type="text" id="username" name="username" value="admin" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" value="admin123" required>
+            </div>
+            <button type="submit" class="btn-primary full-width">Access Dashboard</button>
+            <p id="loginError" class="error-msg"></p>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new URLSearchParams(new FormData(e.target));
+            const res = await fetch('api/login', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await res.json();
+            if (data.success) {
+                window.location.href = 'dashboard.html';
+            } else {
+                document.getElementById('loginError').textContent = data.message || 'Invalid credentials';
+            }
+        });
+    </script>
+</body>
+</html>

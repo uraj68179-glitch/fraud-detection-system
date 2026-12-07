@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Detection Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">SHIELD AI <span>| Fraud Detection Console</span></div>
+        <div class="nav-actions">
+            <span class="status-dot"></span> Engine Active
+            <a href="api/login" class="btn-logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- KPI Summary Cards -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-label">Total Scanned</span>
+                <h3 id="totalCount">0</h3>
+            </div>
+            <div class="stat-card safe">
+                <span class="stat-label">Verified Safe</span>
+                <h3 id="safeCount">0</h3>
+            </div>
+            <div class="stat-card review">
+                <span class="stat-label">Manual Review</span>
+                <h3 id="reviewCount">0</h3>
+            </div>
+            <div class="stat-card fraud">
+                <span class="stat-label">Blocked Fraud</span>
+                <h3 id="fraudCount">0</h3>
+            </div>
+        </section>
+
+        <!-- Control & Simulation Panels -->
+        <section class="panels-grid">
+            <!-- Left: Live Transaction Simulator -->
+            <div class="panel">
+                <h3>Simulate Live Transaction</h3>
+                <p class="panel-desc">Test multi-factor risk scoring (Amount, Geo-Location & Velocity).</p>
+                <form id="txnForm">
+                    <div class="form-group">
+                        <label for="accountId">Account ID</label>
+                        <input type="text" id="accountId" name="accountId" placeholder="e.g., ACC-1042" value="ACC-1042" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="amount">Amount (₹)</label>
+                            <input type="number" id="amount" name="amount" placeholder="e.g., 15000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" name="location" placeholder="e.g., Greater Noida" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Evaluate Transaction</button>
+                </form>
+
+                <div id="latestResult" class="result-box hidden"></div>
+            </div>
+
+            <!-- Right: Admin Sensitivity Mode -->
+            <div class="panel">
+                <h3>AI Engine Sensitivity Mode</h3>
+                <p class="panel-desc">Dynamically adjust risk thresholds for incoming transactions.</p>
+                <div class="mode-buttons">
+                    <button type="button" class="mode-btn" data-mode="RELAXED">Relaxed (High Limit)</button>
+                    <button type="button" class="mode-btn active" data-mode="BALANCED">Balanced (Default)</button>
+                    <button type="button" class="mode-btn" data-mode="STRICT">Strict (Zero Tolerance)</button>
+                </div>
+                <div class="threshold-info" id="thresholdInfo">
+                    <p><strong>High Amount Limit:</strong> ₹<span id="cfgAmount">50000</span></p>
+                    <p><strong>Manual Review Score:</strong> ≥ <span id="cfgReview">40</span> / 100</p>
+                    <p><strong>Auto-Block Fraud Score:</strong> ≥ <span id="cfgFraud">75</span> / 100</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Audit Log Table -->
+        <section class="panel table-panel">
+            <div class="table-header">
+                <h3>Real-Time Transaction Audit Log</h3>
+                <button type="button" id="refreshBtn" class="btn-secondary">Refresh Logs</button>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Txn ID</th>
+                            <th>Account</th>
+                            <th>Amount (₹)</th>
+                            <th>Location</th>
+                            <th>Risk Score</th>
+                            <th>Status</th>
+                            <th>Engine Reasoning</th>
+                        </tr>
+                    </thead>
+                    <tbody id="txnTableBody">
+                        <tr><td colspan="7" class="empty-cell">Loading transactions...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
